@@ -1,0 +1,50 @@
+{
+  "fastembed_revision": "3d9c95173cdaa9008f3f501d0801ccb8ad6a3d6d",
+  "upstream_baseline": "2ad37974cacf1a95158821f8aa76beee344ba401",
+  "model_revision": "e3c662e783841e48f86544a33ae5d800e50ff5f8",
+  "platform": "Linux x86_64, RunPod",
+  "python": "3.12.16",
+  "ort": "1.32.0",
+  "cuda_for_these_tests": false,
+  "install": "uv sync --locked --no-group dev --no-group docs --python 3.12.16 --managed-python",
+  "tests": [
+    {
+      "env": {
+        "CI": "true",
+        "GITHUB_EVENT_NAME": "pull_request",
+        "FASTEMBED_CACHE_PATH": "/tmp/ci-models"
+      },
+      "command": "python -m pytest --tb=short -q --durations=10",
+      "summary": "218 passed, 23 skipped, 9 warnings in 124.71s (0:02:04)",
+      "log_sha256": "a3602ddb9e1e5717ae44e1c8fa189e995a6507f2715351434ab76ff3f744b176"
+    },
+    {
+      "env": {
+        "CI": "true",
+        "GITHUB_EVENT_NAME": "schedule",
+        "FASTEMBED_CACHE_PATH": "/tmp/ci-models"
+      },
+      "command": "python -m pytest -q -k frida_canonical_embedding --durations=2",
+      "summary": "2 passed, 242 deselected in 35.34s",
+      "log_sha256": "7d86a0d672f3bd41041a9bf29f6b42671a23847f8d553750b23341100c2e9bbf"
+    }
+  ],
+  "qdrant": {
+    "server": "1.20.3",
+    "cases": 35,
+    "queries": 7,
+    "documents": 17,
+    "document_types": {
+      "synthetic_page_images": 5,
+      "text_passages_or_articles": 12
+    },
+    "prefetch_limits": [
+      2,
+      5,
+      17
+    ],
+    "all_ordered_ids_match": true,
+    "max_score_difference": 4.023803711561413e-06,
+    "comparison": "direct NumPy exact cosine and sum-of-max-cosines versus Qdrant query API"
+  }
+}

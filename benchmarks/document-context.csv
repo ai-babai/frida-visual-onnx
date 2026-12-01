@@ -1,0 +1,13 @@
+dataset,queries,candidates,document_token_cap,truncated_documents,method,ndcg_at_10,recall_at_10,document_ort_p50_ms,document_ort_p95_ms
+MIRACL-ru-dev,8,83,128,70,dense,0.8393417,1.0,806.178,833.063
+MIRACL-ru-dev,8,83,128,70,maxsim,0.80395146,0.95833333,806.178,833.063
+MIRACL-ru-dev,8,83,128,70,mixed@30,0.80395146,0.95833333,806.178,833.063
+MIRACL-ru-dev,8,83,512,6,dense,0.85374132,1.0,1788.107,8421.447
+MIRACL-ru-dev,8,83,512,6,maxsim,0.83698526,0.975,1788.107,8421.447
+MIRACL-ru-dev,8,83,512,6,mixed@30,0.83698526,0.975,1788.107,8421.447
+RiaNews-test,8,104,128,99,dense,0.75992361,1.0,802.694,816.703
+RiaNews-test,8,104,128,99,maxsim,0.90773244,1.0,802.694,816.703
+RiaNews-test,8,104,128,99,mixed@30,0.90773244,1.0,802.694,816.703
+RiaNews-test,8,104,512,4,dense,0.69386554,0.875,3707.139,7922.269
+RiaNews-test,8,104,512,4,maxsim,0.89136622,1.0,3707.139,7922.269
+RiaNews-test,8,104,512,4,mixed@30,0.89136622,1.0,3707.139,7922.269

@@ -1,0 +1,25 @@
+dataset,variant,stage,runtime,n,p50_ms,p95_ms
+MIRACL-ru-dev,fp32,encode_query,CUDA A40,24,112.188,145.664
+MIRACL-ru-dev,fp32,encode_document,CUDA A40,283,806.264,833.32
+MIRACL-ru-dev,fp32,search_dense,CPU one thread,72,0.101,0.178
+MIRACL-ru-dev,fp32,search_maxsim,CPU one thread,72,6.283,7.545
+MIRACL-ru-dev,fp32,search_mixed@30,CPU one thread,72,0.778,0.936
+RiaNews-test,fp32,encode_query,CUDA A40,24,126.602,153.575
+RiaNews-test,fp32,encode_document,CUDA A40,312,802.32,816.651
+RiaNews-test,fp32,search_dense,CPU one thread,72,0.127,0.157
+RiaNews-test,fp32,search_maxsim,CPU one thread,72,7.825,8.831
+RiaNews-test,fp32,search_mixed@30,CPU one thread,72,0.867,0.962
+MIRACL-ru-dev,int8,encode_query,CPU Xeon Gold 6342,24,108.538,130.281
+MIRACL-ru-dev,int8,encode_document,CPU Xeon Gold 6342,283,346.248,378.26
+MIRACL-ru-dev,int8,search_dense,CPU one thread,72,0.109,0.145
+MIRACL-ru-dev,int8,search_maxsim,CPU one thread,72,6.357,7.592
+MIRACL-ru-dev,int8,search_mixed@30,CPU one thread,72,0.783,0.91
+RiaNews-test,int8,encode_query,CPU Xeon Gold 6342,24,117.84,142.663
+RiaNews-test,int8,encode_document,CPU Xeon Gold 6342,312,349.59,370.782
+RiaNews-test,int8,search_dense,CPU one thread,72,0.132,0.159
+RiaNews-test,int8,search_maxsim,CPU one thread,72,7.713,8.623
+RiaNews-test,int8,search_mixed@30,CPU one thread,72,0.865,0.949
+pages,fp32,encode_text,CUDA A40,24,177.851,359.709
+pages,fp32,encode_image,CUDA A40,48,2582.106,3019.563
+photos,fp32,encode_text,CUDA A40,64,82.094,130.968
+photos,fp32,encode_image,CUDA A40,64,873.403,883.184
