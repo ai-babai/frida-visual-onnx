@@ -13,15 +13,19 @@ created: "2026-12-01"
 
 ```bash
 python -m pip install 'torch==2.8.0' 'torchvision==0.23.0' \
-  'transformers==5.24.1' 'sentence-transformers[image]==6.3.0' \
-  'onnx==1.22.0' 'onnxruntime==1.32.0'
+  'transformers==5.19.0' 'sentence-transformers[image]==6.3.0' \
+  'onnx==1.20.0' 'onnxruntime==1.32.0'
 python export_frida.py /path/to/weights/source /path/to/weights/onnx-fp32
 ```
 
 Команда создаёт новый каталог. `text.onnx` и `image.onnx` используют один
-относительный файл `weights.data` объёмом около 8,9 ГБ. Держите три файла
+относительный файл `weights.data` объёмом 8,87 ГБ. Держите три файла
 рядом с оригинальными processor, tokenizer, chat template и лицензиями.
 ONNX Runtime открывает граф по пути на диске.
+
+Эта конфигурация использовалась для полного FP32-паритета на macOS arm64.
+На Linux x86-64 с Transformers 5.24.1 и ONNX 1.22.0 сгенерированы
+те же два графа и файл весов. На обеих платформах проверен ONNX Runtime 1.32.0.
 
 ## Контракт
 
@@ -53,5 +57,5 @@ checkpoint. Вызов принимает один элемент и одну к
 `LICENSE` и `LICENSE-Qwen`. Реализация использует слои Qwen3.5 из Transformers
 и адаптирует рекуррентный GatedDeltaNet из файла
 [`modeling_qwen3_5.py`](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/qwen3_5/modeling_qwen3_5.py)
-по Apache-2.0. Вклад Максима Попкова (Maksim Popkov) — ONNX-экспорт FRIDA V2
+по Apache-2.0. Исходники экспортера также распространяются по Apache-2.0. Вклад Максима Попкова (Maksim Popkov) — ONNX-экспорт FRIDA V2
 и протокол проверки паритета.

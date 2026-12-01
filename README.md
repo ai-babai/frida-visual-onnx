@@ -16,7 +16,9 @@ Runtime. A local FastEmbed adapter exposes the 128-dimensional token vectors
 through `LateInteractionMultimodalEmbedding`. The dense graph output has
 2,048 dimensions.
 
-See [export instructions and graph contract](EXPORT.md).
+- [Validated ONNX snapshot on Hugging Face](https://huggingface.co/ai-babai/FRIDA-Embeddings-V2-2B-visual-onnx/tree/e3c662e783841e48f86544a33ae5d800e50ff5f8)
+- [FastEmbed adapter and usage](https://github.com/ai-babai/fastembed/tree/add-frida-v2-visual)
+- [Export instructions and graph contract](EXPORT.md)
 
 ## Attribution and licensing
 
